@@ -8,7 +8,7 @@
   <center>
     <Pane fx:id="GamePanel" prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
       <children>
-        <Circle fx:id="ball" centerX="150.0" centerY="100.0" fill="red" onMouseClicked="#handleMouseClick" radius="50.0" stroke="BLACK" strokeType="INSIDE" />
+        <Circle fx:id="ball" centerX="150.0" centerY="100.0" fill="red" onMouseClicked="#handleMouseClick" onMouseEntered="#InBall" onMouseExited="#OutBall" radius="50.0" stroke="BLACK" strokeType="INSIDE" />
       </children>
     </Pane>
   </center>

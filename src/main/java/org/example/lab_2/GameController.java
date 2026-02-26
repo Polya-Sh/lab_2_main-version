@@ -5,6 +5,8 @@ import javafx.scene.control.Label;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.Pane;
+import javafx.scene.paint.Color;
+import javafx.scene.paint.Paint;
 import javafx.scene.shape.Circle;
 import java.util.Random;
 
@@ -46,10 +48,35 @@ public class GameController {
         double dy = event.getY() - ball.getCenterY();
         double distance = Math.sqrt(dx * dx + dy * dy);
 
-        if (distance <= ball.getRadius()) {
-            model.setScore(model.getScore() + 1);
-            moveBallToRandomPosition();
+
+        if (event.getClickCount()>=2) {
+
+            if (distance <= ball.getRadius()) {
+                model.setScore(model.getScore() + 1);
+            }
+        if(model.isFlag_color()==true){
+            model.setFlag_color(false);
+            ball.setFill(Color.RED);
+        ball.setStroke(Color.AQUA);
         }
+        else{
+            model.setFlag_color(true);
+            ball.setFill(Color.AQUA);
+            ball.setStroke(Color.RED);
+
+        }
+
+//        if (model.getScore()%2==0 && model.getScore()>0){
+//        ball.setFill(Color.RED);
+//        ball.setStroke(Color.AQUA);
+//            }
+//        }
+//        else if(model.getScore()%2!=0 && model.getScore()>0){
+//            ball.setFill(Color.AQUA);
+//            ball.setStroke(Color.RED);
+
+        }
+        moveBallToRandomPosition();
     }
 
     private void moveBallToRandomPosition() {
@@ -60,9 +87,22 @@ public class GameController {
 
         model.setBallX(newX);
         model.setBallY(newY);
+
     }
 
     @FXML
     public void GameButtonClick(MouseEvent mouseEvent) {
+    }
+
+    public void InBall(MouseEvent mouseEvent) {
+        while(ball.getRadius()>=30) {
+            ball.setRadius(ball.getRadius()-7);
+        }
+    }
+
+    public void OutBall(MouseEvent mouseEvent) {
+        while(ball.getRadius()<=50) {
+            ball.setRadius(ball.getRadius()+3);
+        }
     }
 }
