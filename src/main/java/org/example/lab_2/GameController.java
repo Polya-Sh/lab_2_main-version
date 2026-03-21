@@ -12,8 +12,9 @@ import java.util.Timer;
 import java.util.TimerTask;
 
 public class GameController {
-    private final GameModel gameModel = new GameModel();
-    private final Random random = new Random();
+    private GameModel gameModel = new GameModel();
+    private Random random = new Random();
+    public Label PauseLabel;
     private boolean isMoving = true;
     private Timer gameTimer;
 
@@ -30,7 +31,7 @@ public class GameController {
                     Platform.runLater(() -> moveBallSmoothly());
                 }
             }
-        }, 0, 16); // ~60 FPS для плавности
+        }, 0, 16);
     }
 
     @FXML
@@ -78,6 +79,7 @@ public class GameController {
             gameModel.setRandomB();
             ball.setFill(Color.rgb(gameModel.getR(), gameModel.getG(), gameModel.getB()));
         }
+
         event.consume();
     }
 
@@ -133,7 +135,7 @@ public class GameController {
 
         if (distance > ball.getRadius()) {
             isMoving = !isMoving;
-
+            PauseLabel.setText(isMoving ? "" : "Пауза");
         }
     }
 }

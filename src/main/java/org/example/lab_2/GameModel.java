@@ -15,11 +15,11 @@ public class GameModel {
     private int blue;
     private double speed = 3.0;
 
-    private final IntegerProperty score = new SimpleIntegerProperty(0);
-    private final DoubleProperty ballX = new SimpleDoubleProperty();
-    private final DoubleProperty ballY = new SimpleDoubleProperty();
-    private final DoubleProperty targetX = new SimpleDoubleProperty();
-    private final DoubleProperty targetY = new SimpleDoubleProperty();
+    private  IntegerProperty score = new SimpleIntegerProperty(0);
+    private  DoubleProperty ballX = new SimpleDoubleProperty();
+    private  DoubleProperty ballY = new SimpleDoubleProperty();
+    private  DoubleProperty targetX = new SimpleDoubleProperty();
+    private  DoubleProperty targetY = new SimpleDoubleProperty();
 
     public int getScore() {
         return score.get();

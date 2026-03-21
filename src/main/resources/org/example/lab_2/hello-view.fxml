@@ -15,4 +15,7 @@
   <bottom>
     <Label fx:id="scoreLabel" text="счет" BorderPane.alignment="CENTER" />
   </bottom>
+   <top>
+      <Label fx:id="PauseLabel" BorderPane.alignment="CENTER" />
+   </top>
 </BorderPane>
