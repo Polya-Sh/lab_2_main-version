@@ -4,18 +4,15 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.shape.*?>
 
-<BorderPane fx:id="BorderPanel" maxHeight="400" maxWidth="600" minHeight="30" minWidth="30" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.lab_2.GameController">
+<BorderPane fx:id="borderPanel" maxHeight="400" maxWidth="600" minHeight="30" minWidth="30" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.lab_2.GameController">
   <center>
-    <Pane fx:id="GamePanel" prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+    <Pane fx:id="gamePanel" onMouseClicked="#onPaneClick" prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
       <children>
-        <Circle fx:id="ball" centerX="150.0" centerY="100.0" fill="red" onMouseClicked="#handleMouseClick" onMouseEntered="#InBall" onMouseExited="#OutBall" radius="50.0" stroke="BLACK" strokeType="INSIDE" />
+        <Circle fx:id="ball" centerX="150.0" centerY="100.0" fill="red" onMouseClicked="#onBallClick" onMouseEntered="#onMouseEnterBall" onMouseExited="#onMouseExitBall" radius="50.0" stroke="BLACK" strokeType="INSIDE" />
       </children>
     </Pane>
   </center>
   <bottom>
     <Label fx:id="scoreLabel" text="счет" BorderPane.alignment="CENTER" />
   </bottom>
-  <top>
-    <Button fx:id="GamaButton" mnemonicParsing="false" onMouseClicked="#GameButtonClick" text="Начало игры" BorderPane.alignment="CENTER" />
-  </top>
 </BorderPane>

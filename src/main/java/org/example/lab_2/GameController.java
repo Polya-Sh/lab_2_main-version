@@ -1,108 +1,139 @@
 package org.example.lab_2;
 
+import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.input.MouseEvent;
-import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.Pane;
 import javafx.scene.paint.Color;
-import javafx.scene.paint.Paint;
 import javafx.scene.shape.Circle;
 import java.util.Random;
+import java.util.Timer;
+import java.util.TimerTask;
 
 public class GameController {
-    private GameModel model = new GameModel();
-    private Random random = new Random();
+    private final GameModel gameModel = new GameModel();
+    private final Random random = new Random();
+    private boolean isMoving = true;
+    private Timer gameTimer;
 
     @FXML private Label scoreLabel;
-    @FXML private Pane GamePanel;
-    @FXML private BorderPane BorderPanel;
+    @FXML private Pane gamePanel;
     @FXML private Circle ball;
 
-    public void initialize() {
-        scoreLabel.textProperty().bind(
-                javafx.beans.binding.Bindings.concat("Счет: ", model.scoreProperty())
-        );
-
-        GamePanel.widthProperty().addListener((obs, oldVal, newVal) -> {
-            if (newVal.doubleValue() > 0 && GamePanel.getHeight() > 0) {
-                model.setBallX(GamePanel.getWidth() / 2);
-                model.setBallY(GamePanel.getHeight() / 2);
+    private void startAnimation() {
+        gameTimer = new Timer();
+        gameTimer.schedule(new TimerTask() {
+            @Override
+            public void run() {
+                if (isMoving) {
+                    Platform.runLater(() -> moveBallSmoothly());
+                }
             }
-        });
-
-        GamePanel.heightProperty().addListener((obs, oldVal, newVal) -> {
-            if (newVal.doubleValue() > 0 && GamePanel.getWidth() > 0) {
-                model.setBallX(GamePanel.getWidth() / 2);
-                model.setBallY(GamePanel.getHeight() / 2);
-            }
-        });
-
-        ball.centerXProperty().bind(model.ballXProperty());
-        ball.centerYProperty().bind(model.ballYProperty());
+        }, 0, 16); // ~60 FPS для плавности
     }
 
     @FXML
-    public void handleMouseClick(MouseEvent event) {
+    public void initialize() {
+        scoreLabel.textProperty().bind(
+                javafx.beans.binding.Bindings.concat("Счет: ", gameModel.scoreProperty())
+        );
+
+        gamePanel.widthProperty().addListener((obs, oldVal, newVal) -> {
+            if (newVal.doubleValue() > 0 && gamePanel.getHeight() > 0) {
+                gameModel.setBallX(gamePanel.getWidth() / 2);
+                gameModel.setBallY(gamePanel.getHeight() / 2);
+                gameModel.setTargetX(gameModel.getBallX());
+                gameModel.setTargetY(gameModel.getBallY());
+            }
+        });
+
+        gamePanel.heightProperty().addListener((obs, oldVal, newVal) -> {
+            if (newVal.doubleValue() > 0 && gamePanel.getWidth() > 0) {
+                gameModel.setBallX(gamePanel.getWidth() / 2);
+                gameModel.setBallY(gamePanel.getHeight() / 2);
+                gameModel.setTargetX(gameModel.getBallX());
+                gameModel.setTargetY(gameModel.getBallY());
+            }
+        });
+
+        ball.centerXProperty().bind(gameModel.ballXProperty());
+        ball.centerYProperty().bind(gameModel.ballYProperty());
+        startAnimation();
+    }
+
+    @FXML
+    public void onBallClick(MouseEvent event) {
+        if (event.getClickCount() >= 2) {
+            double dx = event.getX() - ball.getCenterX();
+            double dy = event.getY() - ball.getCenterY();
+            double distance = Math.sqrt(dx * dx + dy * dy);
+
+            if (distance <= ball.getRadius()) {
+                gameModel.setScore(gameModel.getScore() + 1);
+            }
+
+            gameModel.setRandomR();
+            gameModel.setRandomG();
+            gameModel.setRandomB();
+            ball.setFill(Color.rgb(gameModel.getR(), gameModel.getG(), gameModel.getB()));
+        }
+        event.consume();
+    }
+
+    private void moveBallSmoothly() {
+        if (random.nextDouble() < 0.02) {
+            double newTargetX = ball.getRadius() +
+                    random.nextDouble() * (gamePanel.getWidth() - 2 * ball.getRadius());
+            double newTargetY = ball.getRadius() +
+                    random.nextDouble() * (gamePanel.getHeight() - 2 * ball.getRadius());
+
+            gameModel.setTargetX(newTargetX);
+            gameModel.setTargetY(newTargetY);
+        }
+
+        double currentX = gameModel.getBallX();
+        double currentY = gameModel.getBallY();
+        double targetX = gameModel.getTargetX();
+        double targetY = gameModel.getTargetY();
+
+        double dx = targetX - currentX;
+        double dy = targetY - currentY;
+        double distance = Math.sqrt(dx * dx + dy * dy);
+
+        if (distance > 1) {
+            double step = Math.min(gameModel.getSpeed(), distance);
+            double angle = Math.atan2(dy, dx);
+
+            double newX = currentX + Math.cos(angle) * step;
+            double newY = currentY + Math.sin(angle) * step;
+
+            gameModel.setBallX(newX);
+            gameModel.setBallY(newY);
+        }
+    }
+
+    @FXML
+    public void onMouseEnterBall(MouseEvent event) {
+        double newRadius = Math.max(30, ball.getRadius() - 7);
+        ball.setRadius(newRadius);
+    }
+
+    @FXML
+    public void onMouseExitBall(MouseEvent event) {
+        double newRadius = Math.min(50, ball.getRadius() + 3);
+        ball.setRadius(newRadius);
+    }
+
+    @FXML
+    public void onPaneClick(MouseEvent event) {
         double dx = event.getX() - ball.getCenterX();
         double dy = event.getY() - ball.getCenterY();
         double distance = Math.sqrt(dx * dx + dy * dy);
 
+        if (distance > ball.getRadius()) {
+            isMoving = !isMoving;
 
-        if (event.getClickCount()>=2) {
-
-            if (distance <= ball.getRadius()) {
-                model.setScore(model.getScore() + 1);
-            }
-        if(model.isFlag_color()==true){
-            model.setFlag_color(false);
-            ball.setFill(Color.RED);
-        ball.setStroke(Color.AQUA);
-        }
-        else{
-            model.setFlag_color(true);
-            ball.setFill(Color.AQUA);
-            ball.setStroke(Color.RED);
-
-        }
-
-//        if (model.getScore()%2==0 && model.getScore()>0){
-//        ball.setFill(Color.RED);
-//        ball.setStroke(Color.AQUA);
-//            }
-//        }
-//        else if(model.getScore()%2!=0 && model.getScore()>0){
-//            ball.setFill(Color.AQUA);
-//            ball.setStroke(Color.RED);
-
-        }
-        moveBallToRandomPosition();
-    }
-
-    private void moveBallToRandomPosition() {
-        double newX = ball.getRadius() +
-                random.nextDouble() * (GamePanel.getWidth() - 2 * ball.getRadius());
-        double newY = ball.getRadius() +
-                random.nextDouble() * (GamePanel.getHeight() - 2 * ball.getRadius());
-
-        model.setBallX(newX);
-        model.setBallY(newY);
-
-    }
-
-    @FXML
-    public void GameButtonClick(MouseEvent mouseEvent) {
-    }
-
-    public void InBall(MouseEvent mouseEvent) {
-        while(ball.getRadius()>=30) {
-            ball.setRadius(ball.getRadius()-7);
-        }
-    }
-
-    public void OutBall(MouseEvent mouseEvent) {
-        while(ball.getRadius()<=50) {
-            ball.setRadius(ball.getRadius()+3);
         }
     }
 }

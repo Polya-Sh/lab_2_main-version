@@ -1,0 +1,30 @@
+[33mcommit 4a62825fb3059678ea2ab203d15785414cae83a5[m[33m ([m[1;36mHEAD[m[33m)[m
+Author: PolyaShinkaryova <shinkaryova.polina@yandex.ru>
+Date:   Thu Mar 19 12:41:50 2026 +0300
+
+    добалено корректное изменение цвета и таймер(нужно подправить)
+
+[33mcommit 672cbda6f4b4d4e51ea38e44ea6cc3a24facecfa[m[33m ([m[1;31morigin/1-2-подзадача-отредачено[m[33m)[m
+Author: Polya-Sh <shinkaryova.polina@yandex.ru>
+Date:   Thu Feb 26 11:55:23 2026 +0300
+
+    добавлено изменение цвета, раземера шарика
+
+[33mcommit 5f52b6e3467794bebaf629f1d26e18c4b1eac843[m
+Author: PolyaShinkaryova <shinkaryova.polina@yandex.ru>
+Date:   Thu Feb 26 00:03:56 2026 +0300
+
+    подчищено
+
+[33mcommit ee73a4e71336c184417809a4f7827a443c8bf2bc[m[33m ([m[1;31morigin/1-2-подзадача[m[33m)[m
+Author: PolyaShinkaryova <shinkaryova.polina@yandex.ru>
+Date:   Wed Feb 25 23:58:45 2026 +0300
+
+    отделена модель от контроллера
+    шарик отцентровывается после изменения размеров окна
+
+[33mcommit c7a22337c057ca4b857715e803fbb46925bafed9[m[33m ([m[1;31morigin/master[m[33m, [m[1;31morigin/HEAD[m[33m, [m[1;32mmaster[m[33m)[m
+Author: PolyaShinkaryova <shinkaryova.polina@yandex.ru>
+Date:   Wed Feb 25 23:42:44 2026 +0300
+
+    1+2 подзадача
